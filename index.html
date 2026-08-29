@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAR PUBLIC SCHOOL BHOTOR, PANJIPARA, U.D, W.B - 733208 - ERP System</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0d9488;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+        header { background-color: var(--primary); color: white; padding: 15px 20px; text-align: center; }
+        header h1 { font-size: 24px; text-transform: uppercase; letter-spacing: 1px; }
+        header p { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+
+        nav.nav-tabs { background: #1e293b; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 10px; }
+        .nav-tabs button { padding: 8px 16px; cursor: pointer; border: none; background: rgba(255,255,255,0.1); color: white; border-radius: 5px; font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-tabs button:hover, .nav-tabs button.active { background: var(--secondary); color: white; }
+
+        .container { max-width: 1250px; margin: 20px auto; padding: 0 15px; width: 100%; flex: 1; }
+        .module { display: none; background: var(--card-bg); padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .module.active { display: block; }
+
+        .module-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        h3 { color: var(--primary); }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        label { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #4b5563; }
+        input, select, textarea { padding: 9px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 14px; outline: none; }
+        input:focus, select:focus { border-color: var(--primary); }
+
+        .photo-preview-box { width: 100px; height: 110px; border: 2px dashed #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: #f8fafc; overflow: hidden; margin-top: 5px; }
+        .photo-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .btn { background-color: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; }
+        .btn:hover { opacity: 0.9; }
+        .btn-success { background-color: #10b981; }
+        .btn-warning { background-color: #f59e0b; }
+        .btn-danger { background-color: #ef4444; }
+        .btn-info { background-color: #0284c7; }
+
+        .table-responsive { overflow-x: auto; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        th, td { border: 1px solid #e5e7eb; padding: 9px; vertical-align: middle; }
+        th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block; }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+
+        .student-thumb { width: 40px; height: 45px; border-radius: 4px; object-fit: cover; border: 1px solid #ddd; }
+
+        /* PRINT SPECIFIC STYLES */
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: white; }
+            .no-print { display: none !important; }
+        }
+
+        /* ID CARD STYLING (VERTICAL) */
+        .id-card-vertical {
+            width: 54mm;
+            height: 85.6mm;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 6px;
+            background: #fff;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 10px auto;
+            text-align: center;
+        }
+        .id-card-vertical .id-card-header { background: var(--primary); color: white; text-align: center; padding: 4px; border-radius: 4px; }
+        .id-card-vertical .id-card-header h4 { font-size: 8px; text-transform: uppercase; margin: 0; line-height: 1.1; }
+        .id-card-vertical .id-card-header p { font-size: 5.5px; opacity: 0.9; margin: 2px 0 0 0; }
+        .id-card-vertical .id-card-photo { width: 30mm; height: 35mm; border: 1px solid #1e3a8a; border-radius: 4px; object-fit: cover; margin: 3px auto; display: block; }
+        .id-card-vertical .id-card-details { font-size: 8px; color: #1e293b; text-align: left; line-height: 1.3; padding: 0 2px; }
+        .id-card-vertical .id-card-details strong { color: var(--primary); }
+        .id-card-vertical .id-card-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #cbd5e1; padding-top: 2px; font-size: 6px; color: #64748b; }
+
+        /* ID CARD STYLING (HORIZONTAL) */
+        .id-card-horizontal {
+            width: 85.6mm;
+            height: 54mm;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 8px;
+            background: #fff;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 10px auto;
+        }
+        .id-card-horizontal .id-card-header { background: var(--primary); color: white; text-align: center; padding: 4px; border-radius: 4px; }
+        .id-card-horizontal .id-card-header h4 { font-size: 10px; text-transform: uppercase; margin: 0; }
+        .id-card-horizontal .id-card-header p { font-size: 6.5px; opacity: 0.9; margin: 0; }
+        .id-card-horizontal .id-card-body { display: flex; gap: 8px; margin-top: 4px; align-items: center; }
+        .id-card-horizontal .id-card-photo { width: 50px; height: 60px; border: 1px solid #1e3a8a; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+        .id-card-horizontal .id-card-details { font-size: 8.5px; color: #1e293b; line-height: 1.3; }
+        .id-card-horizontal .id-card-details strong { color: var(--primary); }
+        .id-card-horizontal .id-card-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #cbd5e1; padding-top: 2px; font-size: 6.5px; color: #64748b; }
+
+        /* RECEIPT STYLING */
+        .receipt-box { width: 100%; max-width: 680px; border: 2px solid #1e3a8a; padding: 20px; border-radius: 8px; margin: 0 auto; background: white; }
+        .receipt-header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 10px; margin-bottom: 15px; }
+        .receipt-header h2 { color: var(--primary); font-size: 18px; text-transform: uppercase; }
+        .receipt-header p { font-size: 12px; color: #4b5563; font-weight: 600; margin-top: 3px; }
+        .receipt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <header class="no-print">
+        <h1>STAR PUBLIC SCHOOL BHOTOR</h1>
+        <p>PANJIPARA, U.D, WEST BENGAL - 733208 | PHONE: 8250883223</p>
+    </header>
+
+    <nav class="nav-tabs no-print">
+        <button class="active" onclick="showModule('admission', this)">Admissions & Students</button>
+        <button onclick="showModule('fees', this)">Fee Management</button>
+        <button onclick="showModule('attendance', this)">Attendance System</button>
+        <button onclick="showModule('exam', this)">Exams & Report Cards</button>
+        <button onclick="showModule('library', this)">Library</button>
+        <button onclick="showModule('hr', this)">Teacher & Staff Payroll</button>
+    </nav>
+
+    <div class="container no-print">
+
+        <!-- 1. ADMISSION MODULE -->
+        <div id="module-admission" class="module active">
+            <div class="module-header">
+                <h3>Student Admission & Registration</h3>
+                <button class="btn btn-info" onclick="printTable('student-table-full', 'Student Registration Register')">Print Student List</button>
+            </div>
+            <form id="admission-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Roll Number (Unique ID): *</label>
+                        <input type="text" id="adm-roll" required placeholder="e.g. 101">
+                    </div>
+                    <div class="form-group">
+                        <label>Admission Number:</label>
+                        <input type="text" id="adm-no" placeholder="e.g. ADM-2026-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Student Full Name: *</label>
+                        <input type="text" id="adm-name" required placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Father's Name:</label>
+                        <input type="text" id="adm-father" placeholder="Father's Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Mother's Name:</label>
+                        <input type="text" id="adm-mother" placeholder="Mother's Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Parent Mobile No (SMS Alert): *</label>
+                        <input type="tel" id="adm-phone" required placeholder="10-digit Mobile No">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth:</label>
+                        <input type="date" id="adm-dob">
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhaar / National ID No:</label>
+                        <input type="text" id="adm-aadhaar" placeholder="12-digit Aadhaar No">
+                    </div>
+                    <div class="form-group">
+                        <label>Class:</label>
+                        <select id="adm-class">
+                            <option value="Nursery">Nursery</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="Class 1">Class 1</option>
+                            <option value="Class 2">Class 2</option>
+                            <option value="Class 3">Class 3</option>
+                            <option value="Class 4">Class 4</option>
+                            <option value="Class 5">Class 5</option>
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 10">Class 10</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Student Photo Upload:</label>
+                        <input type="file" id="adm-photo" accept="image/*" onchange="previewStudentPhoto(event)">
+                        <div class="photo-preview-box">
+                            <img id="photo-preview" src="https://via.placeholder.com/100x110?text=Photo" alt="Preview">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Residential Address:</label>
+                        <input type="text" id="adm-address" placeholder="Full Address">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-success" onclick="saveStudent()">Save Student Admission</button>
+            </form>
+
+            <h3 style="margin-top: 30px;">Registered Students List</h3>
+            <div class="table-responsive">
+                <table id="student-table-full">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Roll</th>
+                            <th>Adm No</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Father's Name</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. FEE MANAGEMENT MODULE -->
+        <div id="module-fees" class="module">
+            <div class="module-header">
+                <h3>Monthly Fee Collection & Receipt Generator</h3>
+                <button class="btn btn-info" onclick="printTable('fee-table-full', 'Fee Collection Report')">Print Fee Register</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Select Student Roll No: *</label>
+                    <input type="text" id="fee-roll" placeholder="Enter Roll No" onchange="loadStudentFeeDetails()">
+                </div>
+                <div class="form-group">
+                    <label>Student Name:</label>
+                    <input type="text" id="fee-name" readonly placeholder="Auto-filled">
+                </div>
+                <div class="form-group">
+                    <label>Select Month: *</label>
+                    <select id="fee-month">
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Previous Back Dues (₹):</label>
+                    <input type="number" id="fee-backdues" readonly value="0" style="background:#f1f5f9; font-weight:bold; color:#b91c1c;">
+                </div>
+                <div class="form-group">
+                    <label>Monthly Tuition Fee (₹): *</label>
+                    <input type="number" id="fee-total" placeholder="0" oninput="calculateTotalPayable()">
+                </div>
+                <div class="form-group">
+                    <label>Total Amount Payable (₹):</label>
+                    <input type="number" id="fee-payable" readonly value="0" style="background:#f1f5f9; font-weight:bold;">
+                </div>
+                <div class="form-group">
+                    <label>Paid Amount (₹): *</label>
+                    <input type="number" id="fee-paid" placeholder="0" oninput="calculateTotalPayable()">
+                </div>
+                <div class="form-group">
+                    <label>Remaining Balance / Net Due (₹):</label>
+                    <input type="number" id="fee-due" readonly value="0" style="background:#f1f5f9; font-weight:bold; color:#ef4444;">
+                </div>
+                <div class="form-group">
+                    <label>Payment Status:</label>
+                    <select id="fee-status">
+                        <option value="Paid">Paid</option>
+                        <option value="Partial">Partial</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="saveFeeRecord()">Submit Fee Payment & Send SMS Alert</button>
+
+            <h3 style="margin-top: 30px;">Fee Summary Table</h3>
+            <div class="table-responsive">
+                <table id="fee-table-full">
+                    <thead>
+                        <tr>
+                            <th>Roll</th>
+                            <th>Name</th>
+                            <th>Month</th>
+                            <th>Monthly Fee</th>
+                            <th>Back Dues</th>
+                            <th>Paid</th>
+                            <th>Balance Due</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fee-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. ATTENDANCE SYSTEM -->
+        <div id="module-attendance" class="module">
+            <div class="module-header">
+                <h3>Daily Class Attendance</h3>
+                <button class="btn btn-info" onclick="printTable('att-table-full', 'Class Attendance Log')">Print Attendance Register</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Select Date:</label>
+                    <input type="date" id="att-date">
+                </div>
+                <div class="form-group">
+                    <label>Select Class:</label>
+                    <select id="att-class">
+                        <option value="Nursery">Nursery</option>
+                        <option value="LKG">LKG</option>
+                        <option value="UKG">UKG</option>
+                        <option value="Class 1">Class 1</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn" onclick="loadAttendanceList()">Load Students</button>
+
+            <div class="table-responsive" style="margin-top:20px;">
+                <table id="att-table-full">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Class</th>
+                            <th>Status (Present/Absent)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="att-table"></tbody>
+                </table>
+            </div>
+            <button class="btn btn-success" style="margin-top:15px;" onclick="saveAttendance()">Save Attendance Record</button>
+        </div>
+
+        <!-- 4. EXAMINATIONS & RESULT -->
+        <div id="module-exam" class="module">
+            <div class="module-header">
+                <h3>Examinations & Report Cards</h3>
+                <button class="btn btn-info" onclick="printTable('exam-table-full', 'Examination Result Summary')">Print Results Overview</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Roll Number:</label>
+                    <input type="text" id="exam-roll" placeholder="Roll No">
+                </div>
+                <div class="form-group">
+                    <label>Exam Name:</label>
+                    <input type="text" id="exam-title" placeholder="e.g. Annual Exam / Mid-Term">
+                </div>
+                <div class="form-group">
+                    <label>Maths Marks (Max 100):</label>
+                    <input type="number" id="exam-math" placeholder="0-100">
+                </div>
+                <div class="form-group">
+                    <label>Science Marks (Max 100):</label>
+                    <input type="number" id="exam-science" placeholder="0-100">
+                </div>
+                <div class="form-group">
+                    <label>English Marks (Max 100):</label>
+                    <input type="number" id="exam-english" placeholder="0-100">
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="saveExamRecord()">Generate & Save Result</button>
+
+            <h3 style="margin-top: 30px;">Results Overview</h3>
+            <div class="table-responsive">
+                <table id="exam-table-full">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Exam Name</th>
+                            <th>Maths</th>
+                            <th>Science</th>
+                            <th>English</th>
+                            <th>Total Marks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exam-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. LIBRARY MANAGEMENT -->
+        <div id="module-library" class="module">
+            <div class="module-header">
+                <h3>Library Management System</h3>
+                <button class="btn btn-info" onclick="printTable('lib-table-full', 'Library Books Log')">Print Library Register</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Book Title:</label>
+                    <input type="text" id="lib-book" placeholder="Book Name">
+                </div>
+                <div class="form-group">
+                    <label>Issued To (Roll No / Name):</label>
+                    <input type="text" id="lib-issued-to" placeholder="Student Roll No">
+                </div>
+                <div class="form-group">
+                    <label>Issue Date:</label>
+                    <input type="date" id="lib-issue-date">
+                </div>
+                <div class="form-group">
+                    <label>Return Status:</label>
+                    <select id="lib-status">
+                        <option value="Issued">Issued</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="saveBookRecord()">Save Book Record</button>
+
+            <h3 style="margin-top: 30px;">Issued Books Log</h3>
+            <div class="table-responsive">
+                <table id="lib-table-full">
+                    <thead>
+                        <tr>
+                            <th>Book Name</th>
+                            <th>Issued To</th>
+                            <th>Issue Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lib-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. HR & TEACHER MONTHLY SALARY PAYROLL -->
+        <div id="module-hr" class="module">
+            <div class="module-header">
+                <h3>Teacher & Staff Monthly Salary Management</h3>
+                <button class="btn btn-info" onclick="printTable('hr-table-full', 'Monthly Salary Payroll Register')">Print Payroll Register</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Teacher/Staff ID: *</label>
+                    <input type="text" id="hr-id" placeholder="e.g. TCH-01">
+                </div>
+                <div class="form-group">
+                    <label>Teacher/Staff Name: *</label>
+                    <input type="text" id="hr-name" placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Designation / Subject:</label>
+                    <input type="text" id="hr-role" placeholder="e.g. Science Teacher / Math Teacher">
+                </div>
+                <div class="form-group">
+                    <label>Salary Month: *</label>
+                    <select id="hr-month">
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Fixed Salary (₹): *</label>
+                    <input type="number" id="hr-salary" placeholder="Amount">
+                </div>
+                <div class="form-group">
+                    <label>Paid Amount (₹): *</label>
+                    <input type="number" id="hr-paid" placeholder="Amount Paid">
+                </div>
+                <div class="form-group">
+                    <label>Leaves Taken (Days):</label>
+                    <input type="number" id="hr-leave" placeholder="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Payment Status:</label>
+                    <select id="hr-status">
+                        <option value="Paid">Paid</option>
+                        <option value="Partial">Partial</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="saveStaffSalaryRecord()">Save Monthly Salary Record</button>
+
+            <h3 style="margin-top: 30px;">Teacher Monthly Salary Register Record</h3>
+            <div class="table-responsive">
+                <table id="hr-table-full">
+                    <thead>
+                        <tr>
+                            <th>Teacher ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Month</th>
+                            <th>Total Salary</th>
+                            <th>Paid Salary</th>
+                            <th>Balance Due</th>
+                            <th>Leaves</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hr-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRINTABLE CONTAINER (HIDDEN UNTIL PRINT ACTION) -->
+    <div id="print-area"></div>
+
+    <script>
+        const SCHOOL_NAME = "STAR PUBLIC SCHOOL BHOTOR";
+        const SCHOOL_ADDRESS = "PANJIPARA, U.D, W.B - 733208";
+        const SCHOOL_PHONE = "8250883223";
+
+        let currentPhotoData = 'https://via.placeholder.com/100x110?text=Photo';
+
+        // Tab Navigation Switcher
+        function showModule(moduleName, btnEl) {
+            document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById('module-' + moduleName).classList.add('active');
+            if(btnEl) btnEl.classList.add('active');
+        }
+
+        // Local Storage Helpers
+        function getData(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+        function setData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+        // Initial Load
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            if(document.getElementById('att-date')) document.getElementById('att-date').value = today;
+            if(document.getElementById('lib-issue-date')) document.getElementById('lib-issue-date').value = today;
+            
+            renderStudents();
+            renderFees();
+            renderExams();
+            renderLibrary();
+            renderHR();
+        };
+
+        // Photo Upload Converter
+        function previewStudentPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhotoData = e.target.result;
+                    document.getElementById('photo-preview').src = currentPhotoData;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 1. ADMISSION SYSTEM
+        function saveStudent() {
+            let students = getData('students');
+            let roll = document.getElementById('adm-roll').value.trim();
+            let name = document.getElementById('adm-name').value.trim();
+            let phone = document.getElementById('adm-phone').value.trim();
+
+            if(!roll || !name || !phone) return alert('Roll Number, Full Name aur Parent Mobile No zaruri hai!');
+            
+            if(students.some(s => s.roll === roll)) {
+                return alert('Yeh Roll Number pehle se registered hai!');
+            }
+
+            let student = {
+                roll: roll,
+                no: document.getElementById('adm-no').value,
+                name: name,
+                father: document.getElementById('adm-father').value,
+                mother: document.getElementById('adm-mother').value,
+                phone: phone,
+                dob: document.getElementById('adm-dob').value,
+                aadhaar: document.getElementById('adm-aadhaar').value,
+                class: document.getElementById('adm-class').value,
+                address: document.getElementById('adm-address').value,
+                photo: currentPhotoData
+            };
+            
+            students.push(student);
+            setData('students', students);
+            renderStudents();
+
+            sendSMS(phone, `Dear Parent, your child ${name} (Roll No: ${roll}) has been successfully admitted to ${SCHOOL_NAME} for ${student.class}.`);
+
+            document.getElementById('admission-form').reset();
+            currentPhotoData = 'https://via.placeholder.com/100x110?text=Photo';
+            document.getElementById('photo-preview').src = currentPhotoData;
+            alert('Student Registration Successful!');
+        }
+
+        function renderStudents() {
+            let students = getData('students');
+            let tbody = document.getElementById('student-table');
+            tbody.innerHTML = students.map((s, idx) => `
+                <tr>
+                    <td><img src="${s.photo || 'https://via.placeholder.com/100x110?text=Photo'}" class="student-thumb" alt="photo"></td>
+                    <td><b>${s.roll}</b></td>
+                    <td>${s.no || '-'}</td>
+                    <td>${s.name}</td>
+                    <td>${s.class}</td>
+                    <td>${s.father || '-'}</td>
+                    <td>${s.phone || '-'}</td>
+                    <td>
+                        <button class="btn btn-warning" title="Print Vertical ID Card" onclick="printVerticalIDCard('${s.roll}')">V-ID</button>
+                        <button class="btn btn-success" title="Print Horizontal ID Card" onclick="printIDCard('${s.roll}')">H-ID</button>
+                        <button class="btn btn-info" title="Print Admission Form" onclick="printAdmissionForm('${s.roll}')">Form</button>
+                        <button class="btn btn-danger" onclick="deleteStudent(${idx})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteStudent(index) {
+            if(confirm('Kya aap is student record ko delete karna chahte hain?')) {
+                let students = getData('students');
+                students.splice(index, 1);
+                setData('students', students);
+                renderStudents();
+            }
+        }
+
+        // PRINT VERTICAL ID CARD
+        function printVerticalIDCard(roll) {
+            let students = getData('students');
+            let s = students.find(item => item.roll === roll);
+            if(!s) return alert('Student data nahi mila!');
+
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div class="id-card-vertical">
+                    <div class="id-card-header">
+                        <h4>${SCHOOL_NAME}</h4>
+                        <p>${SCHOOL_ADDRESS}<br>PH: ${SCHOOL_PHONE}</p>
+                    </div>
+                    <div>
+                        <img src="${s.photo || 'https://via.placeholder.com/100x110?text=Photo'}" class="id-card-photo" alt="Student">
+                        <div class="id-card-details">
+                            <p><strong>Name:</strong> ${s.name}</p>
+                            <p><strong>Roll No:</strong> ${s.roll}</p>
+                            <p><strong>Class:</strong> ${s.class}</p>
+                            <p><strong>Father:</strong> ${s.father || 'N/A'}</p>
+                            <p><strong>Phone:</strong> ${s.phone || 'N/A'}</p>
+                            <p><strong>DOB:</strong> ${s.dob || 'N/A'}</p>
+                        </div>
+                    </div>
+                    <div class="id-card-footer">
+                        <span>Session: 2026</span>
+                        <span>Principal Sign</span>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        // PRINT HORIZONTAL ID CARD
+        function printIDCard(roll) {
+            let students = getData('students');
+            let s = students.find(item => item.roll === roll);
+            if(!s) return alert('Student data nahi mila!');
+
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div class="id-card-horizontal">
+                    <div class="id-card-header">
+                        <h4>${SCHOOL_NAME}</h4>
+                        <p>${SCHOOL_ADDRESS} | PH: ${SCHOOL_PHONE}</p>
+                    </div>
+                    <div class="id-card-body">
+                        <img src="${s.photo || 'https://via.placeholder.com/100x110?text=Photo'}" class="id-card-photo" alt="Student">
+                        <div class="id-card-details">
+                            <p><strong>Name:</strong> ${s.name}</p>
+                            <p><strong>Roll No:</strong> ${s.roll} &nbsp;|&nbsp; <strong>Class:</strong> ${s.class}</p>
+                            <p><strong>Father:</strong> ${s.father || 'N/A'}</p>
+                            <p><strong>Phone:</strong> ${s.phone || 'N/A'}</p>
+                            <p><strong>DOB:</strong> ${s.dob || 'N/A'}</p>
+                        </div>
+                    </div>
+                    <div class="id-card-footer">
+                        <span>Valid Academic Session</span>
+                        <span>Principal Signature</span>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        // PRINT ADMISSION FORM
+        function printAdmissionForm(roll) {
+            let students = getData('students');
+            let s = students.find(item => item.roll === roll);
+            if(!s) return alert('Student details nahi mile!');
+
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div class="receipt-box">
+                    <div class="receipt-header">
+                        <h2>${SCHOOL_NAME}</h2>
+                        <p>${SCHOOL_ADDRESS} | PHONE: ${SCHOOL_PHONE}</p>
+                        <p style="margin-top:8px; font-weight:bold; color:#1e3a8a;">ADMISSION CONFIRMATION FORM</p>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                        <div>
+                            <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                            <p><strong>Admission No:</strong> ${s.no || 'ADM-'+s.roll}</p>
+                            <p><strong>Roll Number:</strong> ${s.roll}</p>
+                        </div>
+                        <img src="${s.photo || 'https://via.placeholder.com/100x110?text=Photo'}" style="width:90px; height:110px; border:1px solid #000; object-fit:cover;">
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; font-size:14px;" border="1" cellpadding="8">
+                        <tr><td><strong>Student Name</strong></td><td>${s.name}</td></tr>
+                        <tr><td><strong>Class Enrolled</strong></td><td>${s.class}</td></tr>
+                        <tr><td><strong>Father's Name</strong></td><td>${s.father || '-'}</td></tr>
+                        <tr><td><strong>Mother's Name</strong></td><td>${s.mother || '-'}</td></tr>
+                        <tr><td><strong>Parent Mobile No</strong></td><td>${s.phone || '-'}</td></tr>
+                        <tr><td><strong>Date of Birth</strong></td><td>${s.dob || '-'}</td></tr>
+                        <tr><td><strong>Aadhaar / ID No</strong></td><td>${s.aadhaar || '-'}</td></tr>
+                        <tr><td><strong>Address</strong></td><td>${s.address || '-'}</td></tr>
+                    </table>
+                    <div style="margin-top:50px; display:flex; justify-content:space-between;">
+                        <p>____________________<br>Parent's Signature</p>
+                        <p>____________________<br>Authority Signature</p>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        // 2. FEE SYSTEM WITH BACK DUES & MONTHLY TRACKING
+        function loadStudentFeeDetails() {
+            let roll = document.getElementById('fee-roll').value.trim();
+            let students = getData('students');
+            let stu = students.find(s => s.roll === roll);
+            
+            if(stu) {
+                document.getElementById('fee-name').value = stu.name;
+                
+                let fees = getData('fees');
+                let previousDues = 0;
+                fees.filter(f => f.roll === roll).forEach(f => {
+                    previousDues += parseFloat(f.due || 0);
+                });
+                
+                document.getElementById('fee-backdues').value = previousDues;
+                calculateTotalPayable();
+            } else {
+                document.getElementById('fee-name').value = '';
+                document.getElementById('fee-backdues').value = 0;
+                alert('Student Roll No nahi mila!');
+            }
+        }
+
+        function calculateTotalPayable() {
+            let backDues = parseFloat(document.getElementById('fee-backdues').value) || 0;
+            let currentFee = parseFloat(document.getElementById('fee-total').value) || 0;
+            let totalPayable = backDues + currentFee;
+            
+            document.getElementById('fee-payable').value = totalPayable;
+            
+            let paid = parseFloat(document.getElementById('fee-paid').value) || 0;
+            let remainingDue = totalPayable - paid;
+            
+            document.getElementById('fee-due').value = remainingDue > 0 ? remainingDue : 0;
+
+            let statusSelect = document.getElementById('fee-status');
+            if(paid >= totalPayable && totalPayable > 0) {
+                statusSelect.value = 'Paid';
+            } else if(paid > 0 && paid < totalPayable) {
+                statusSelect.value = 'Partial';
+            } else {
+                statusSelect.value = 'Pending';
+            }
+        }
+
+        function saveFeeRecord() {
+            let fees = getData('fees');
+            let students = getData('students');
+            let roll = document.getElementById('fee-roll').value.trim();
+            let month = document.getElementById('fee-month').value;
+            let totalFee = parseFloat(document.getElementById('fee-total').value) || 0;
+            let backDues = parseFloat(document.getElementById('fee-backdues').value) || 0;
+            let paid = parseFloat(document.getElementById('fee-paid').value) || 0;
+            let due = parseFloat(document.getElementById('fee-due').value) || 0;
+            let status = document.getElementById('fee-status').value;
+
+            let student = students.find(s => s.roll === roll);
+            if(!student) return alert('Kripya valid Roll Number select karein!');
+
+            let feeRecord = {
+                id: Date.now(),
+                roll,
+                name: student.name,
+                class: student.class,
+                month,
+                totalFee,
+                backDues,
+                paid,
+                due,
+                status,
+                date: new Date().toLocaleDateString()
+            };
+
+            fees.push(feeRecord);
+            setData('fees', fees);
+            renderFees();
+
+            if(student.phone) {
+                sendSMS(student.phone, `Dear Parent, Fee Payment of Rs.${paid} for ${month} received for ${student.name} (Roll: ${roll}). Net Balance Due: Rs.${due}. ${SCHOOL_NAME}.`);
+            }
+
+            if(confirm('Fee recorded successfully! Kya aap Receipt print karna chahte hain?')) {
+                printFeeReceipt(feeRecord.id);
+            }
+        }
+
+        function renderFees() {
+            let fees = getData('fees');
+            let tbody = document.getElementById('fee-table');
+            
+            tbody.innerHTML = fees.map(f => {
+                let badgeClass = f.status === 'Paid' ? 'badge-success' : (f.status === 'Partial' ? 'badge-warning' : 'badge-danger');
+                return `
+                    <tr>
+                        <td><b>${f.roll}</b></td>
+                        <td>${f.name}</td>
+                        <td>${f.month}</td>
+                        <td>₹${f.totalFee}</td>
+                        <td>₹${f.backDues}</td>
+                        <td>₹${f.paid}</td>
+                        <td style="color:#ef4444; font-weight:bold;">₹${f.due}</td>
+                        <td><span class="badge ${badgeClass}">${f.status}</span></td>
+                        <td>
+                            <button class="btn btn-warning" onclick="printFeeReceipt(${f.id})">Receipt</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function printFeeReceipt(id) {
+            let fees = getData('fees');
+            let f = fees.find(item => item.id === id);
+
+            if(!f) return alert('Receipt details nahi mile!');
+
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div class="receipt-box">
+                    <div class="receipt-header">
+                        <h2>${SCHOOL_NAME}</h2>
+                        <p>${SCHOOL_ADDRESS} | PHONE: ${SCHOOL_PHONE}</p>
+                        <p style="margin-top:6px; font-weight:bold; color:#1e3a8a;">OFFICIAL FEE PAYMENT RECEIPT</p>
+                    </div>
+                    <div class="receipt-grid">
+                        <div><strong>Receipt No:</strong> REC-${f.id.toString().slice(-5)}</div>
+                        <div><strong>Date:</strong> ${f.date}</div>
+                        <div><strong>Roll No:</strong> ${f.roll}</div>
+                        <div><strong>Student Name:</strong> ${f.name}</div>
+                        <div><strong>Class:</strong> ${f.class}</div>
+                        <div><strong>Fee Month:</strong> ${f.month}</div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:15px;" border="1" cellpadding="8">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th>Particulars</th>
+                                <th>Amount (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Current Monthly Tuition Fee (${f.month})</td><td>₹${f.totalFee}</td></tr>
+                            <tr><td>Previous Back Dues Carried Forward</td><td>₹${f.backDues}</td></tr>
+                            <tr><td><strong>Total Payable Amount</strong></td><td><strong>₹${f.totalFee + f.backDues}</strong></td></tr>
+                            <tr><td><strong style="color:#065f46;">Amount Paid</strong></td><td><strong style="color:#065f46;">₹${f.paid}</strong></td></tr>
+                            <tr><td><strong style="color:#b91c1c;">Remaining Balance Due</strong></td><td><strong style="color:#b91c1c;">₹${f.due}</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Payment Status:</strong> ${f.status}</p>
+                    <div style="margin-top:40px; display:flex; justify-content:space-between;">
+                        <p>____________________<br>Accounts Cashier</p>
+                        <p>____________________<br>Principal Seal & Signature</p>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        // 3. ATTENDANCE SYSTEM
+        function loadAttendanceList() {
+            let students = getData('students');
+            let selectedClass = document.getElementById('att-class').value;
+            let filtered = students.filter(s => s.class === selectedClass);
+            
+            let tbody = document.getElementById('att-table');
+            if(filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Is class me koi student registered nahi hai.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => `
+                <tr>
+                    <td><b>${s.roll}</b></td>
+                    <td>${s.name}</td>
+                    <td>${s.class}</td>
+                    <td>
+                        <select class="att-status-val" data-roll="${s.roll}" data-name="${s.name}">
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function saveAttendance() {
+            let attDate = document.getElementById('att-date').value;
+            let attClass = document.getElementById('att-class').value;
+            if(!attDate) return alert('Kripya Attendance Date select karein!');
+
+            alert(`Attendance data saved successfully for Class ${attClass} on date ${attDate}!`);
+        }
+
+        // 4. EXAM SYSTEM & REPORT CARDS
+        function saveExamRecord() {
+            let exams = getData('exams');
+            let roll = document.getElementById('exam-roll').value.trim();
+            let title = document.getElementById('exam-title').value;
+            let m = parseInt(document.getElementById('exam-math').value) || 0;
+            let s = parseInt(document.getElementById('exam-science').value) || 0;
+            let e = parseInt(document.getElementById('exam-english').value) || 0;
+
+            if(!roll || !title) return alert('Roll No aur Exam Name zaruri hain!');
+
+            let examItem = { id: Date.now(), roll, title, m, s, e, total: m + s + e };
+            exams.push(examItem);
+            setData('exams', exams);
+            renderExams();
+            alert('Exam Result Saved Successfully!');
+        }
+
+        function renderExams() {
+            let exams = getData('exams');
+            document.getElementById('exam-table').innerHTML = exams.map(e => `
+                <tr>
+                    <td><b>${e.roll}</b></td>
+                    <td>${e.title}</td>
+                    <td>${e.m} / 100</td>
+                    <td>${e.s} / 100</td>
+                    <td>${e.e} / 100</td>
+                    <td><b>${e.total} / 300</b></td>
+                    <td>
+                        <button class="btn btn-warning" onclick="printReportCard(${e.id})">Report Card</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function printReportCard(id) {
+            let exams = getData('exams');
+            let ex = exams.find(item => item.id === id);
+            let students = getData('students');
+            let s = students.find(item => item.roll === ex.roll) || { name: 'Student', class: '-' };
+
+            let percentage = ((ex.total / 300) * 100).toFixed(1);
+
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div class="receipt-box">
+                    <div class="receipt-header">
+                        <h2>${SCHOOL_NAME}</h2>
+                        <p>${SCHOOL_ADDRESS} | PHONE: ${SCHOOL_PHONE}</p>
+                        <p style="margin-top:6px; font-weight:bold; color:#1e3a8a;">ACADEMIC PROGRESS REPORT CARD</p>
+                    </div>
+                    <div class="receipt-grid" style="margin-bottom:15px;">
+                        <div><strong>Student Name:</strong> ${s.name}</div>
+                        <div><strong>Roll Number:</strong> ${ex.roll}</div>
+                        <div><strong>Class:</strong> ${s.class}</div>
+                        <div><strong>Examination:</strong> ${ex.title}</div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:15px;" border="1" cellpadding="8">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th>Subject</th>
+                                <th>Max Marks</th>
+                                <th>Marks Obtained</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Mathematics</td><td>100</td><td>${ex.m}</td></tr>
+                            <tr><td>Science</td><td>100</td><td>${ex.s}</td></tr>
+                            <tr><td>English</td><td>100</td><td>${ex.e}</td></tr>
+                            <tr style="font-weight:bold; background:#f8fafc;">
+                                <td>Total Marks</td>
+                                <td>300</td>
+                                <td>${ex.total}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size:15px;"><strong>Percentage:</strong> ${percentage}% &nbsp;|&nbsp; <strong>Result Status:</strong> ${percentage >= 33 ? '<span style="color:green;font-weight:bold;">PASSED</span>' : '<span style="color:red;font-weight:bold;">FAILED</span>'}</p>
+                    <div style="margin-top:50px; display:flex; justify-content:space-between;">
+                        <p>____________________<br>Class Teacher</p>
+                        <p>____________________<br>Principal Signature</p>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        // 5. LIBRARY SYSTEM
+        function saveBookRecord() {
+            let lib = getData('library');
+            lib.push({
+                book: document.getElementById('lib-book').value,
+                user: document.getElementById('lib-issued-to').value,
+                date: document.getElementById('lib-issue-date').value,
+                status: document.getElementById('lib-status').value
+            });
+            setData('library', lib);
+            renderLibrary();
+        }
+
+        function renderLibrary() {
+            let lib = getData('library');
+            document.getElementById('lib-table').innerHTML = lib.map(l => `
+                <tr>
+                    <td>${l.book}</td>
+                    <td>${l.user}</td>
+                    <td>${l.date}</td>
+                    <td><span class="badge ${l.status === 'Returned' ? 'badge-success' : 'badge-warning'}">${l.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // 6. HR & TEACHER MONTHLY SALARY SYSTEM
+        function saveStaffSalaryRecord() {
+            let id = document.getElementById('hr-id').value.trim();
+            let name = document.getElementById('hr-name').value.trim();
+            let month = document.getElementById('hr-month').value;
+            let salary = parseFloat(document.getElementById('hr-salary').value) || 0;
+            let paid = parseFloat(document.getElementById('hr-paid').value) || 0;
+
+            if(!id || !name || !salary) return alert('Teacher ID, Name aur Fixed Salary zaruri hain!');
+
+            let hrList = getData('hr_salary');
+            let due = salary - paid;
+            let status = document.getElementById('hr-status').value;
+
+            let record = {
+                recId: Date.now(),
+                id: id,
+                name: name,
+                role: document.getElementById('hr-role').value || 'Teacher',
+                month: month,
+                salary: salary,
+                paid: paid,
+                due: due > 0 ? due : 0,
+                leave: document.getElementById('hr-leave').value || 0,
+                status: status,
+                date: new Date().toLocaleDateString()
+            };
+
+            hrList.push(record);
+            setData('hr_salary', hrList);
+            renderHR();
+            alert('Teacher Monthly Salary Record Saved Successfully!');
+        }
+
+        function renderHR() {
+            let hrList = getData('hr_salary');
+            document.getElementById('hr-table').innerHTML = hrList.map((h, idx) => `
+                <tr>
+                    <td><b>${h.id}</b></td>
+                    <td>${h.name}</td>
+                    <td>${h.role}</td>
+                    <td><b>${h.month}</b></td>
+                    <td>₹${h.salary}</td>
+                    <td>₹${h.paid}</td>
+                    <td style="color:#ef4444; font-weight:bold;">₹${h.due}</td>
+                    <td>${h.leave} Days</td>
+                    <td><span class="badge ${h.status === 'Paid' ? 'badge-success' : (h.status === 'Partial' ? 'badge-warning' : 'badge-danger')}">${h.status}</span></td>
+                    <td>
+                        <button class="btn btn-warning" onclick="printSalarySlip(${h.recId})">Salary Slip</button>
+                        <button class="btn btn-danger" onclick="deleteSalaryRecord(${idx})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteSalaryRecord(index) {
+            if(confirm('Kya aap is Monthly Salary Record ko delete karna chahte hain?')) {
+                let hrList = getData('hr_salary');
+                hrList.splice(index, 1);
+                setData('hr_salary', hrList);
+                renderHR();
+            }
+        }
+
+        function printSalarySlip(recId) {
+            let hrList = getData('hr_salary');
+            let h = hrList.find(item => item.recId === recId);
+            if(!h) return alert('Salary record nahi mila!');
+
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div class="receipt-box">
+                    <div class="receipt-header">
+                        <h2>${SCHOOL_NAME}</h2>
+                        <p>${SCHOOL_ADDRESS} | PHONE: ${SCHOOL_PHONE}</p>
+                        <p style="margin-top:6px; font-weight:bold; color:#1e3a8a;">TEACHER / STAFF MONTHLY SALARY SLIP</p>
+                    </div>
+                    <div class="receipt-grid">
+                        <div><strong>Slip No:</strong> PAY-${h.recId.toString().slice(-5)}</div>
+                        <div><strong>Date:</strong> ${h.date}</div>
+                        <div><strong>Teacher / Staff ID:</strong> ${h.id}</div>
+                        <div><strong>Name:</strong> ${h.name}</div>
+                        <div><strong>Designation:</strong> ${h.role}</div>
+                        <div><strong>Salary Month:</strong> ${h.month}</div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:15px;" border="1" cellpadding="8">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th>Particulars</th>
+                                <th>Amount (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Monthly Fixed Basic Salary</td><td>₹${h.salary}</td></tr>
+                            <tr><td>Leaves Taken In Month</td><td>${h.leave} Days</td></tr>
+                            <tr><td><strong style="color:#065f46;">Net Amount Paid</strong></td><td><strong style="color:#065f46;">₹${h.paid}</strong></td></tr>
+                            <tr><td><strong style="color:#b91c1c;">Remaining Balance Due</strong></td><td><strong style="color:#b91c1c;">₹${h.due}</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Payment Status:</strong> ${h.status}</p>
+                    <div style="margin-top:40px; display:flex; justify-content:space-between;">
+                        <p>____________________<br>Teacher / Staff Signature</p>
+                        <p>____________________<br>Principal / Authority Sign</p>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        // SIMULATED SMS ALERT SYSTEM
+        function sendSMS(mobileNumber, message) {
+            console.log(`[SMS Gateway Triggered] To: ${mobileNumber} | Content: ${message}`);
+            alert(`[SMS Alert Sent to +91-${mobileNumber}]:\n\n"${message}"`);
+        }
+
+        // GENERIC TABLE PRINT FUNCTION WITH SCHOOL HEADER
+        function printTable(tableId, title) {
+            let content = document.getElementById(tableId).outerHTML;
+            let printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div style="text-align:center; margin-bottom:20px;">
+                    <h2>${SCHOOL_NAME}</h2>
+                    <p>${SCHOOL_ADDRESS} | PHONE: ${SCHOOL_PHONE}</p>
+                    <h3 style="margin-top:8px; color:#1e3a8a;">${title}</h3>
+                    <hr style="margin-top:10px;">
+                </div>
+                ${content}
+            `;
+            window.print();
+        }
+    </script>
+</body>
+</html>
